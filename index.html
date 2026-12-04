@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Arte Barbershop — independent Ottawa barbershop since 2019. Precision and skin fades, beard sculpting and trims, and straight-razor shaves at 780 Baseline Rd. Call (613) 513-4122 to book." />
+<link rel="icon" href="data:," />
+<title>Arte Barbershop — Ottawa | Fades, Beards &amp; Straight-Razor Shaves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#12100d;
+    --bg-2:#1a1712;
+    --bg-3:#211d16;
+    --panel:#1c1913;
+    --line:#35301f;
+    --line-soft:#2a2619;
+    --ink:#f3ede0;
+    --ink-2:#c9c0ab;
+    --ink-3:#948a73;
+    --brass:#c8a45c;
+    --brass-bright:#e2c078;
+    --brass-dark:#8a6f34;
+    --black:#0b0a08;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Barlow", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--brass); color:var(--black)}
+
+  .wrap{width:min(1120px, 100% - 40px); margin-inline:auto}
+  @media (max-width:480px){ .wrap{width:calc(100% - 32px)} }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(18,16,13,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .header-in{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    min-height:64px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px}
+  .brand-mark{
+    width:38px; height:38px; flex:none;
+    border:1.5px solid var(--brass);
+    display:grid; place-items:center;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:19px; color:var(--brass);
+    letter-spacing:.02em;
+  }
+  .brand-text{line-height:1.05}
+  .brand-text strong{
+    display:block; font-family:"Oswald",sans-serif; font-weight:600;
+    font-size:17px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+  }
+  .brand-text span{
+    display:block; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); margin-top:3px;
+  }
+  nav.main{display:flex; align-items:center; gap:4px}
+  nav.main a.navlink{
+    display:inline-flex; align-items:center; min-height:44px; padding:0 14px;
+    font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-2); text-decoration:none;
+  }
+  nav.main a.navlink:hover{color:var(--brass-bright)}
+  .btn-call{
+    display:inline-flex; align-items:center; gap:9px;
+    min-height:46px; padding:0 20px;
+    background:var(--brass); color:var(--black);
+    font-family:"Oswald",sans-serif; font-weight:600; font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+    text-decoration:none; border:1px solid var(--brass);
+    transition:background .15s ease, transform .15s ease;
+    white-space:nowrap;
+  }
+  .btn-call:hover{background:var(--brass-bright); border-color:var(--brass-bright)}
+  .btn-call:active{transform:translateY(1px)}
+  .btn-call svg{flex:none}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:9px;
+    min-height:52px; padding:0 24px;
+    background:transparent; color:var(--ink);
+    font-family:"Oswald",sans-serif; font-weight:600; font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+    text-decoration:none; border:1px solid var(--line);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .btn-ghost:hover{border-color:var(--brass); color:var(--brass-bright)}
+  @media (max-width:720px){
+    nav.main a.navlink{display:none}
+    .brand-text span{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--line-soft);
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(200,164,92,.14), transparent 60%),
+      linear-gradient(180deg, #171410 0%, var(--bg) 100%);
+  }
+  .hero-stripes{
+    position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background:repeating-linear-gradient(115deg, transparent 0 46px, rgba(200,164,92,.045) 46px 47px);
+  }
+  /* Barber-pole accent */
+  .pole{
+    position:absolute; top:0; bottom:0; right:0; width:10px;
+    background:repeating-linear-gradient(160deg, var(--brass) 0 18px, #2b2517 18px 36px, #e8e0cb 36px 54px, #2b2517 54px 72px);
+    opacity:.85;
+  }
+  @media (max-width:720px){ .pole{width:6px} }
+  .hero-in{position:relative; padding:72px 0 64px}
+  @media (min-width:860px){ .hero-in{padding:104px 0 92px} }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12.5px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--brass);
+    margin:0 0 22px;
+  }
+  .hero-eyebrow::before{content:""; width:34px; height:1px; background:var(--brass)}
+  h1{
+    font-family:"Oswald",sans-serif; font-weight:700; text-transform:uppercase;
+    font-size:clamp(46px, 11vw, 96px); line-height:.98; letter-spacing:.01em;
+    margin:0 0 20px; max-width:12ch;
+  }
+  h1 .thin{display:block; color:transparent; -webkit-text-stroke:1.5px var(--brass); font-weight:600}
+  .hero-sub{
+    font-size:clamp(17px, 2.4vw, 20px); color:var(--ink-2);
+    max-width:34em; margin:0 0 34px;
+  }
+  .hero-sub strong{color:var(--ink); font-weight:600}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px}
+  .btn-call.big{min-height:58px; padding:0 30px; font-size:16px}
+  .btn-ghost.big{min-height:58px; padding:0 28px; font-size:15px}
+
+  .rating-card{
+    display:flex; flex-wrap:wrap; align-items:center; gap:18px 26px;
+    background:var(--panel); border:1px solid var(--line-soft);
+    padding:20px 22px; max-width:640px;
+  }
+  .rating-score{
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:44px; line-height:1; color:var(--ink);
+  }
+  .rating-score small{font-size:20px; color:var(--ink-3); font-weight:500}
+  .rating-meta{min-width:200px; flex:1}
+  .stars{display:flex; gap:3px; margin-bottom:6px}
+  .stars svg{display:block}
+  .rating-meta p{margin:0; font-size:14.5px; color:var(--ink-2); line-height:1.45}
+  .rating-meta p strong{color:var(--ink)}
+
+  .hero-facts{
+    display:flex; flex-wrap:wrap; gap:10px 0; margin-top:28px;
+    font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); font-weight:600;
+  }
+  .hero-facts span{display:inline-flex; align-items:center}
+  .hero-facts span + span::before{content:""; width:5px; height:5px; background:var(--brass-dark); border-radius:50%; margin:0 14px}
+
+  /* ---------- Sections ---------- */
+  section{padding:76px 0}
+  @media (max-width:640px){ section{padding:56px 0} }
+  .sec-head{margin-bottom:38px; max-width:640px}
+  .sec-kicker{
+    font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--brass);
+    margin:0 0 12px; display:flex; align-items:center; gap:10px;
+  }
+  .sec-kicker::after{content:""; height:1px; width:44px; background:var(--brass-dark)}
+  h2{
+    font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase;
+    font-size:clamp(30px, 5.4vw, 44px); line-height:1.08; margin:0 0 12px; letter-spacing:.01em;
+  }
+  .sec-head p{margin:0; color:var(--ink-2); font-size:17px}
+
+  /* Services */
+  .services{background:var(--bg-2); border-block:1px solid var(--line-soft)}
+  .service-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:820px){ .service-grid{grid-template-columns:repeat(3, 1fr); gap:18px} }
+  .service{
+    background:var(--bg-3); border:1px solid var(--line-soft);
+    padding:30px 26px 28px; position:relative;
+  }
+  .service::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--brass), transparent 70%);
+  }
+  .service-num{
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:13px; letter-spacing:.2em; color:var(--brass-dark);
+    margin:0 0 18px;
+  }
+  .service-icon{
+    width:56px; height:56px; display:grid; place-items:center;
+    border:1px solid var(--line); background:var(--bg-2); margin-bottom:20px; color:var(--brass);
+  }
+  .service h3{
+    font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.03em;
+    font-size:21px; line-height:1.2; margin:0 0 10px;
+  }
+  .service p{margin:0; color:var(--ink-2); font-size:15.5px}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:36px; align-items:start}
+  @media (min-width:860px){ .about-grid{grid-template-columns:1.25fr .75fr; gap:56px} }
+  .about-copy p{margin:0 0 18px; color:var(--ink-2); font-size:17.5px; max-width:36em}
+  .about-copy p strong{color:var(--ink)}
+  .about-copy p:first-child{font-size:19px; color:var(--ink)}
+  .stat-stack{display:grid; gap:12px}
+  .stat{
+    border:1px solid var(--line-soft); background:var(--panel); padding:20px 22px;
+    display:flex; align-items:baseline; gap:16px;
+  }
+  .stat b{
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:32px; line-height:1; color:var(--brass); white-space:nowrap;
+  }
+  .stat span{font-size:14.5px; color:var(--ink-2); line-height:1.4}
+
+  /* Booking */
+  .booking{
+    background:
+      radial-gradient(700px 360px at 15% 0%, rgba(200,164,92,.12), transparent 60%),
+      var(--bg-2);
+    border-block:1px solid var(--line-soft);
+    text-align:center;
+  }
+  .booking .sec-kicker{justify-content:center}
+  .booking .sec-kicker::before{content:""; height:1px; width:44px; background:var(--brass-dark)}
+  .booking-inner{max-width:620px; margin-inline:auto}
+  .booking h2{margin-bottom:14px}
+  .booking p{color:var(--ink-2); margin:0 auto 12px; max-width:32em; font-size:17.5px}
+  .booking p strong{color:var(--ink)}
+  .phone-display{
+    display:block; font-family:"Oswald",sans-serif; font-weight:700;
+    font-size:clamp(34px, 8vw, 54px); letter-spacing:.02em; color:var(--ink);
+    text-decoration:none; margin:26px 0 22px; line-height:1.1;
+  }
+  .phone-display:hover{color:var(--brass-bright)}
+  .booking .btn-call{width:100%; max-width:420px; justify-content:center; margin-inline:auto}
+  .booking-note{font-size:14px !important; color:var(--ink-3) !important; margin-top:18px !important}
+
+  /* Visit */
+  .visit-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:820px){ .visit-grid{grid-template-columns:1fr 1fr; gap:18px} }
+  .visit-card{border:1px solid var(--line-soft); background:var(--panel); padding:28px 26px}
+  .visit-card h3{
+    font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+    font-size:16px; margin:0 0 16px; color:var(--brass);
+    display:flex; align-items:center; gap:10px;
+  }
+  .visit-card address{font-style:normal; font-size:19px; line-height:1.55; color:var(--ink); margin:0 0 20px}
+  .visit-card address span{color:var(--ink-2); font-size:16px}
+  .visit-card .phone-line{font-size:19px; margin:0 0 20px}
+  .visit-card .phone-line a{color:var(--ink); text-decoration:none; font-weight:600}
+  .visit-card .phone-line a:hover{color:var(--brass-bright)}
+  .visit-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .visit-actions .btn-call, .visit-actions .btn-ghost{min-height:50px; font-size:13.5px; padding:0 20px}
+  .visit-card p.small{margin:0; color:var(--ink-2); font-size:15.5px}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line-soft); background:var(--black); padding:40px 0 46px}
+  .footer-in{display:flex; flex-wrap:wrap; gap:20px 32px; align-items:flex-start; justify-content:space-between}
+  .footer-brand{font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:15px; margin:0 0 6px}
+  .footer-sub{margin:0; color:var(--ink-3); font-size:14px}
+  .footer-contact{text-align:left}
+  @media (min-width:720px){ .footer-contact{text-align:right} }
+  .footer-contact a{color:var(--ink-2); text-decoration:none; font-size:15px; display:inline-flex; align-items:center; min-height:36px}
+  .footer-contact a:hover{color:var(--brass-bright)}
+  .concept{
+    margin:30px 0 0; padding-top:22px; border-top:1px solid var(--line-soft);
+    color:var(--ink-3); font-size:13.5px; letter-spacing:.04em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="Arte Barbershop — home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-text">
+        <strong>Arte Barbershop</strong>
+        <span>Ottawa &middot; Est. 2019</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a class="navlink" href="#services">Services</a>
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#visit">Visit</a>
+      <a class="btn-call" href="tel:+16135134122">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a13.5 13.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.3 20 16.9 16.9 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3Z" fill="currentColor"/></svg>
+        (613) 513-4122
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-stripes" aria-hidden="true"></div>
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="hero-eyebrow">Independent Barbershop &middot; Ottawa</p>
+      <h1>Look sharp.<span class="thin">Leave sharper.</span></h1>
+      <p class="hero-sub">Precision fades, sculpted beards, and straight-razor shaves — done properly, in one Ottawa shop. <strong>Arte Barbershop</strong> has been keeping Baseline Road looking its best since 2019.</p>
+
+      <div class="hero-actions">
+        <a class="btn-call big" href="tel:+16135134122">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a13.5 13.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.3 20 16.9 16.9 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3Z" fill="currentColor"/></svg>
+          Call to book
+        </a>
+        <a class="btn-ghost big" href="#services">See services</a>
+      </div>
+
+      <div class="rating-card" aria-label="Rated 4.86 out of 5 stars from 2,798 Google reviews">
+        <div class="rating-score">4.86<small> / 5</small></div>
+        <div class="rating-meta">
+          <div class="stars" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="#c8a45c"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="#c8a45c"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="#c8a45c"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="#c8a45c"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24"><defs><linearGradient id="starPart"><stop offset="86%" stop-color="#c8a45c"/><stop offset="86%" stop-color="#4a4330"/></linearGradient></defs><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="url(#starPart)"/></svg>
+          </div>
+          <p><strong>4.86 stars</strong> from <strong>2,798 Google reviews</strong></p>
+        </div>
+      </div>
+
+      <div class="hero-facts" aria-hidden="true">
+        <span>Since 2019</span>
+        <span>Single location</span>
+        <span>780 Baseline Rd</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Services</p>
+        <h2>Three crafts, done right</h2>
+        <p>Everything at Arte comes down to three things — each one finished with care and an eye for detail.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <p class="service-num">01</p>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="14" y="6" width="20" height="22" rx="4"/>
+              <path d="M19 12h10M19 17h10"/>
+              <path d="M20 28v6a4 4 0 0 0 8 0v-6"/>
+              <path d="M24 38v4M18 42h12"/>
+            </svg>
+          </div>
+          <h3>Precision &amp; Skin Fades</h3>
+          <p>Clean, blended fades cut to your head shape — from a sharp skin fade to a classic precision cut, finished crisp around every edge.</p>
+        </article>
+        <article class="service">
+          <p class="service-num">02</p>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 10c0 14 5 24 14 28 9-4 14-14 14-28"/>
+              <path d="M10 10c5 5 9 7 14 7s9-2 14-7"/>
+              <path d="M18 26c2 2 4 3 6 3s4-1 6-3"/>
+            </svg>
+          </div>
+          <h3>Beard Sculpting &amp; Trims</h3>
+          <p>Shape, line-up, and tidy-up. Your beard is sculpted to suit your face and kept sharp between visits — never just trimmed down.</p>
+        </article>
+        <article class="service">
+          <p class="service-num">03</p>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 36 30 12"/>
+              <path d="M30 12l6-4 4 4-4 6"/>
+              <path d="M6 36c6 1 11-1 15-5l-9-4c-4 3-6 6-6 9Z"/>
+              <path d="M14 42h20"/>
+            </svg>
+          </div>
+          <h3>Straight-Razor Shaves</h3>
+          <p>The traditional way: a close, smooth straight-razor shave with clean lines and a proper finish. Old-school technique, modern standard.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">About</p>
+        <h2>One shop. One standard.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Arte Barbershop is an <strong>independent, single-location barbershop</strong> in Ottawa, operating since 2019.</p>
+          <p>No franchise, no production line — just one shop on Baseline Road focused on the craft: precision and skin fades, beard sculpting and trims, and straight-razor shaves.</p>
+          <p>That focus shows in the numbers. Arte holds a <strong>4.86-star rating across 2,798 Google reviews</strong> — earned one chair, one cut, and one client at a time.</p>
+        </div>
+        <div class="stat-stack">
+          <div class="stat"><b>2019</b><span>Operating in Ottawa since 2019</span></div>
+          <div class="stat"><b>4.86&#9733;</b><span>Average rating on Google</span></div>
+          <div class="stat"><b>2,798</b><span>Google reviews and counting</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="book">
+    <div class="wrap booking-inner">
+      <p class="sec-kicker">Booking</p>
+      <h2>Book by phone</h2>
+      <p><strong>Online booking is currently unavailable</strong> — so the fastest way into the chair is a quick call to the shop.</p>
+      <a class="phone-display" href="tel:+16135134122">(613) 513-4122</a>
+      <a class="btn-call big" href="tel:+16135134122">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a13.5 13.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.3 20 16.9 16.9 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3Z" fill="currentColor"/></svg>
+        Tap to call the shop
+      </a>
+      <p class="booking-note">Tap the number on your phone and it dials Arte Barbershop directly.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Visit</p>
+        <h2>Find the shop</h2>
+        <p>Arte Barbershop is on Baseline Road in Ottawa. Call ahead to book your chair.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" stroke="#c8a45c" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="#c8a45c"/></svg>
+            Address
+          </h3>
+          <address>
+            Arte Barbershop<br />
+            780 Baseline Rd, Unit 6<br />
+            <span>Ottawa, ON&nbsp; K2C 3V8</span>
+          </address>
+          <div class="visit-actions">
+            <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Arte+Barbershop+780+Baseline+Rd+Unit+6+Ottawa+ON+K2C+3V8" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="visit-card">
+          <h3>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a13.5 13.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.3 20 16.9 16.9 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3Z" fill="#c8a45c"/></svg>
+            Call to book
+          </h3>
+          <p class="phone-line"><a href="tel:+16135134122">(613) 513-4122</a></p>
+          <p class="small">Online booking is currently unavailable. Call the shop to arrange your appointment.</p>
+          <div class="visit-actions" style="margin-top:20px">
+            <a class="btn-call" href="tel:+16135134122">Call now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <p class="footer-brand">Arte Barbershop</p>
+        <p class="footer-sub">780 Baseline Rd, Unit 6, Ottawa, ON K2C 3V8 &middot; Since 2019</p>
+      </div>
+      <div class="footer-contact">
+        <a href="tel:+16135134122">(613) 513-4122</a><br />
+        <a href="#services">Services</a> &nbsp;&middot;&nbsp; <a href="#book">Book by phone</a>
+      </div>
+    </div>
+    <p class="concept">Concept website prepared for Arte Barbershop.</p>
+  </div>
+</footer>
+
+<script>
+  // Subtle header shadow once the page scrolls — no other behaviour needed.
+  (function () {
+    var header = document.querySelector('header');
+    function onScroll() {
+      header.style.boxShadow = window.scrollY > 8 ? '0 10px 30px rgba(0,0,0,.45)' : 'none';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
